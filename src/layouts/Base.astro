@@ -1,5 +1,7 @@
 ---
 import '../styles/style.css';
+
+const { title = 'Developer | Robin Ingelbrecht', noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html class="scroll-smooth" lang="en">
@@ -8,7 +10,8 @@ import '../styles/style.css';
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Developer | Robin Ingelbrecht</title>
+    <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex">}
 
     <!-- HTML Meta Tags -->
     <meta name="description"
