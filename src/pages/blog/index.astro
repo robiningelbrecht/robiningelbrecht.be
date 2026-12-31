@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts } from '../../lib/blog.js';
+
+const title = 'Writing | Robin Ingelbrecht';
+const posts = await getPosts();
+---
+<Base
+    title={title}
+    socialTitle={title}
+    description="Blog posts by Robin Ingelbrecht about PHP, open source, self-hosting and more."
+    canonical={new URL(Astro.url.pathname, Astro.site).href}
+>
+<main class="max-w-[720px] mx-auto px-8 py-18">
+    <a href="/" class="text-[13px] font-semibold uppercase tracking-[0.08em] text-zinc-400 hover:text-zinc-900">Robin Ingelbrecht</a>
+    <h1 class="font-display text-[34px] font-semibold tracking-[-0.02em] leading-[1.15] mt-7 mb-5">Writing</h1>
+    {posts.map((post) => (
+        <a href={`/blog/${post.id}/`} class="grid grid-cols-[88px_1fr] items-center gap-4 px-3 py-2.5 -mx-3 rounded-lg transition-colors duration-150 hover:bg-zinc-100">
+            <Image class="w-[88px] h-[52px] object-cover rounded border border-zinc-200" src={post.data.image} width={176} alt="" />
+            <div>
+                <time class="font-mono text-[11px] text-zinc-400" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                <h2 class="text-[15px] font-semibold leading-snug">{post.data.title}</h2>
+            </div>
+        </a>
+    ))}
+</main>
+</Base>

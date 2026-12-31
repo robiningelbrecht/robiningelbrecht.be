@@ -1,7 +1,15 @@
 ---
 import '../styles/style.css';
 
-const { title = 'Developer | Robin Ingelbrecht', noindex = false } = Astro.props;
+const {
+    title = 'Developer | Robin Ingelbrecht',
+    noindex = false,
+    description = 'Dad | PHP developer | Open source enthusiast | Amateur cyclist',
+    socialTitle = 'Robin Ingelbrecht | Developer',
+    image = 'http://robiningelbrecht.be/assets/logo.png',
+    type = 'website',
+    canonical,
+} = Astro.props;
 ---
 <!doctype html>
 <html class="scroll-smooth" lang="en">
@@ -12,10 +20,11 @@ const { title = 'Developer | Robin Ingelbrecht', noindex = false } = Astro.props
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{title}</title>
     {noindex && <meta name="robots" content="noindex">}
+    {canonical && <link rel="canonical" href={canonical}>}
 
     <!-- HTML Meta Tags -->
     <meta name="description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
+          content={description}>
     <meta name="author" content="Robin Ingelbrecht | Developer">
     <meta name="designer" content="Robin Ingelbrecht | Developer">
     <meta name="publisher" content="Robin Ingelbrecht | Developer">
@@ -23,23 +32,23 @@ const { title = 'Developer | Robin Ingelbrecht', noindex = false } = Astro.props
     <!-- Google / Search Engine Tags -->
     <meta itemprop="name" content="Robin Ingelbrecht | Developer">
     <meta itemprop="description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta itemprop="image" content="http://robiningelbrecht.be/assets/logo.png">
+          content={description}>
+    <meta itemprop="image" content={image}>
 
     <!-- Facebook Meta Tags -->
-    <meta property="og:url" content="https://robiningelbrecht.be">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Robin Ingelbrecht | Developer">
+    <meta property="og:url" content={canonical ?? 'https://robiningelbrecht.be'}>
+    <meta property="og:type" content={type}>
+    <meta property="og:title" content={socialTitle}>
     <meta property="og:description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta property="og:image" content="http://robiningelbrecht.be/assets/logo.png">
+          content={description}>
+    <meta property="og:image" content={image}>
 
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Robin Ingelbrecht | Developer">
+    <meta name="twitter:title" content={socialTitle}>
     <meta name="twitter:description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta name="twitter:image" content="http://robiningelbrecht.be/assets/logo.png">
+          content={description}>
+    <meta name="twitter:image" content={image}>
 
     <link href="/assets/favicon.png" rel="icon" type="image/png">
 

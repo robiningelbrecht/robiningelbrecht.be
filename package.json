@@ -8,6 +8,7 @@
     "tailwindcss": "^4.2.1"
   },
   "dependencies": {
+    "@tailwindcss/typography": "^0.5.20",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.5"
   },
