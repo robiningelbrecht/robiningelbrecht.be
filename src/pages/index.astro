@@ -1,19 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { formatDate, getPosts } from '../lib/blog.js';
 import { getShowcasedRepos } from '../lib/github.js';
-import feed from '../../resources/medium-feed.json';
 
-const blogPosts = feed.items.slice(0, 8).map((item) => ({
-    title: item.title,
-    link: item.link,
-    image: item.content.match(/src="(.*?)"/)?.[1],
-    date: new Date(`${item.pubDate.replace(' ', 'T')}Z`).toLocaleDateString('en-US', {
-        month: 'short',
-        day: '2-digit',
-        year: 'numeric',
-        timeZone: 'UTC',
-    }),
-}));
+const posts = (await getPosts()).slice(0, 8);
 const repos = await getShowcasedRepos();
 ---
 <Base>
@@ -56,15 +47,16 @@ const repos = await getShowcasedRepos();
     <main class="py-18">
         <section id="blog" class="mb-20">
             <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] mb-5">Recent writing</h2>
-            {blogPosts.map((blogPost) => (
-                <a href={blogPost.link} target="_blank" class="grid grid-cols-[88px_1fr] items-center gap-4 px-3 py-2.5 -mx-3 rounded-lg transition-colors duration-150 hover:bg-zinc-100">
-                    <img class="w-[88px] h-[52px] object-cover rounded border border-zinc-200" src={blogPost.image} alt={blogPost.title} loading="lazy">
+            {posts.map((post) => (
+                <a href={`/blog/${post.id}/`} class="grid grid-cols-[88px_1fr] items-center gap-4 px-3 py-2.5 -mx-3 rounded-lg transition-colors duration-150 hover:bg-zinc-100">
+                    <Image class="w-[88px] h-[52px] object-cover rounded border border-zinc-200" src={post.data.image} width={176} alt="" />
                     <div>
-                        <time class="font-mono text-[11px] text-zinc-400">{blogPost.date}</time>
-                        <h3 class="text-[15px] font-semibold leading-snug">{blogPost.title}</h3>
+                        <time class="font-mono text-[11px] text-zinc-400" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                        <h3 class="text-[15px] font-semibold leading-snug">{post.data.title}</h3>
                     </div>
                 </a>
             ))}
+            <a href="/blog/" class="inline-block mt-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-zinc-400 hover:text-zinc-900">All posts</a>
         </section>
         <section id="projects">
             <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] mb-5">Open source</h2>
