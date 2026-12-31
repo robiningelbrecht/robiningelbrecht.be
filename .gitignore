@@ -5,3 +5,5 @@ var
 .phpunit.result.cache
 .idea
 node_modules
+dist/
+.astro/

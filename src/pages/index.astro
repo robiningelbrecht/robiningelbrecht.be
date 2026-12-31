@@ -1,53 +1,25 @@
-<!doctype html>
-<html class="scroll-smooth" lang="en">
-<head>
-    <!-- metas -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Developer | Robin Ingelbrecht</title>
+---
+import Base from '../layouts/Base.astro';
+import { getShowcasedRepos } from '../lib/github.js';
+import feed from '../../resources/medium-feed.json';
 
-    <!-- HTML Meta Tags -->
-    <meta name="description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta name="author" content="Robin Ingelbrecht | Developer">
-    <meta name="designer" content="Robin Ingelbrecht | Developer">
-    <meta name="publisher" content="Robin Ingelbrecht | Developer">
-
-    <!-- Google / Search Engine Tags -->
-    <meta itemprop="name" content="Robin Ingelbrecht | Developer">
-    <meta itemprop="description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta itemprop="image" content="http://robiningelbrecht.be/assets/logo.png">
-
-    <!-- Facebook Meta Tags -->
-    <meta property="og:url" content="https://robiningelbrecht.be">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Robin Ingelbrecht | Developer">
-    <meta property="og:description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta property="og:image" content="http://robiningelbrecht.be/assets/logo.png">
-
-    <!-- Twitter Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Robin Ingelbrecht | Developer">
-    <meta name="twitter:description"
-          content="Dad | PHP developer | Open source enthusiast | Amateur cyclist">
-    <meta name="twitter:image" content="http://robiningelbrecht.be/assets/logo.png">
-
-    <link href="assets/favicon.png" rel="icon" type="image/png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.min.css">
-</head>
-
-<body class="bg-white text-zinc-900 font-sans text-[15px]/[1.6] antialiased">
+const blogPosts = feed.items.slice(0, 8).map((item) => ({
+    title: item.title,
+    link: item.link,
+    image: item.content.match(/src="(.*?)"/)?.[1],
+    date: new Date(`${item.pubDate.replace(' ', 'T')}Z`).toLocaleDateString('en-US', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric',
+        timeZone: 'UTC',
+    }),
+}));
+const repos = await getShowcasedRepos();
+---
+<Base>
 <div class="max-w-[1180px] mx-auto px-8 lg:grid lg:grid-cols-[340px_1fr] lg:gap-18">
     <aside class="flex flex-col pt-18 lg:sticky lg:top-0 lg:h-screen lg:pb-18">
-        <img class="w-22 h-22 rounded-full mb-6" src="assets/logo.png" alt="Robin Ingelbrecht">
+        <img class="w-22 h-22 rounded-full mb-6" src="/assets/logo.png" alt="Robin Ingelbrecht">
         <h1 class="font-display text-[34px] font-semibold tracking-[-0.02em] leading-[1.15]">Robin Ingelbrecht</h1>
         <p class="text-[13px] font-medium text-zinc-700 mt-1.5 mb-4">Dad | PHP developer | Open source enthusiast | Amateur cyclist</p>
         <p class="text-zinc-500">I'm a PHP developer from Bruges, Belgium. I maintain a handful of open source projects. Outside of work I'm a dad and an amateur cyclist.</p>
@@ -56,11 +28,11 @@
             Bruges, Belgium
         </p>
         <nav class="hidden lg:flex flex-col gap-2.5 mt-10">
-            {% for anchor, label in {'blog': 'Writing', 'projects': 'Projects'} %}
-                <a href="#{{ anchor }}" class="group flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-zinc-400 hover:text-zinc-900">
-                    <span class="w-7 h-px bg-current transition-[width] duration-150 group-hover:w-12"></span>{{ label }}
+            {Object.entries({ blog: 'Writing', projects: 'Projects' }).map(([anchor, label]) => (
+                <a href={`#${anchor}`} class="group flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.08em] text-zinc-400 hover:text-zinc-900">
+                    <span class="w-7 h-px bg-current transition-[width] duration-150 group-hover:w-12"></span>{label}
                 </a>
-            {% endfor %}
+            ))}
         </nav>
         <div class="flex items-center gap-4 mt-7 lg:mt-auto">
             <a href="https://github.com/robiningelbrecht" title="GitHub" target="_blank" class="text-zinc-400 hover:text-zinc-900">
@@ -84,35 +56,34 @@
     <main class="py-18">
         <section id="blog" class="mb-20">
             <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] mb-5">Recent writing</h2>
-            {% for blogPost in blogPosts %}
-                <a href="{{ blogPost.getLink() }}" target="_blank" class="grid grid-cols-[88px_1fr] items-center gap-4 px-3 py-2.5 -mx-3 rounded-lg transition-colors duration-150 hover:bg-zinc-100">
-                    <img class="w-[88px] h-[52px] object-cover rounded border border-zinc-200" src="{{ blogPost.getImage() }}" alt="{{ blogPost.getTitle()|raw }}" loading="lazy">
+            {blogPosts.map((blogPost) => (
+                <a href={blogPost.link} target="_blank" class="grid grid-cols-[88px_1fr] items-center gap-4 px-3 py-2.5 -mx-3 rounded-lg transition-colors duration-150 hover:bg-zinc-100">
+                    <img class="w-[88px] h-[52px] object-cover rounded border border-zinc-200" src={blogPost.image} alt={blogPost.title} loading="lazy">
                     <div>
-                        <time class="font-mono text-[11px] text-zinc-400">{{ blogPost.getPubDate().format('M d, Y') }}</time>
-                        <h3 class="text-[15px] font-semibold leading-snug">{{ blogPost.getTitle()|raw }}</h3>
+                        <time class="font-mono text-[11px] text-zinc-400">{blogPost.date}</time>
+                        <h3 class="text-[15px] font-semibold leading-snug">{blogPost.title}</h3>
                     </div>
                 </a>
-            {% endfor %}
+            ))}
         </section>
         <section id="projects">
             <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] mb-5">Open source</h2>
             <div class="grid lg:grid-cols-2 gap-3">
-                {% for repo in repos %}
-                    <a href="{{ repo.url }}" target="_blank" class="flex gap-3.5 p-[18px] border border-zinc-200 rounded-[10px] transition-colors duration-150 hover:border-zinc-400">
-                        <img class="size-10 shrink-0 rounded-lg object-cover bg-zinc-100" src="{{ repo.image }}" alt="{{ repo.name }}" loading="lazy">
+                {repos.map((repo) => (
+                    <a href={repo.url} target="_blank" class="flex gap-3.5 p-[18px] border border-zinc-200 rounded-[10px] transition-colors duration-150 hover:border-zinc-400">
+                        <img class="size-10 shrink-0 rounded-lg object-cover bg-zinc-100" src={repo.image} alt={repo.name} loading="lazy">
                         <div class="min-w-0">
-                            <h3 class="font-mono text-sm font-semibold break-words">{{ repo.name }}</h3>
-                            <p class="text-[13px] text-zinc-500 mt-1">{{ repo.description }}</p>
+                            <h3 class="font-mono text-sm font-semibold break-words">{repo.name}</h3>
+                            <p class="text-[13px] text-zinc-500 mt-1">{repo.description}</p>
                             <span class="inline-flex items-center gap-1 text-xs text-zinc-500 mt-2">
                                 <svg class="size-[11px] text-star" fill="currentColor" viewBox="0 0 16 16"><path d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25z"/></svg>
-                                {{ repo.stars|number_format }}
+                                {repo.stars.toLocaleString('en-US')}
                             </span>
                         </div>
                     </a>
-                {% endfor %}
+                ))}
             </div>
         </section>
     </main>
 </div>
-</body>
-</html>
+</Base>

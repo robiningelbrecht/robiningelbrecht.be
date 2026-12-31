@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@source "../../templates/**/*.html.twig";
-
 @theme {
     --font-sans: "Inter", sans-serif;
     --font-display: "Outfit", sans-serif;

@@ -1,9 +1,18 @@
 {
   "scripts": {
-    "tailwind": "npx @tailwindcss/cli -i ./build/css/style.css -o ./build/css/style.min.css --minify"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.2.1",
     "tailwindcss": "^4.2.1"
-  }
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "type": "module"
 }
