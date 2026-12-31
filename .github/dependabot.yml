@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # Only new Astro majors. Never merged automatically: merging deploys to the live site.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: 'Europe/Brussels'
+    assignees:
+      - "robiningelbrecht"
+    allow:
+      - dependency-name: 'astro'
+      - dependency-name: '@astrojs/*'
+    groups:
+      astro:
+        patterns:
+          - 'astro'
+          - '@astrojs/*'
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          ['version-update:semver-patch', 'version-update:semver-minor']
